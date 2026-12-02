@@ -1,3 +1,15 @@
+"""
+Airflow DAG: taxi_pipeline_databricks
+
+Databricks-ல இருக்கற taxi_pipeline notebook-ஐ தினமும் ஓட்டுது.
+(Bronze -> Silver -> Quality checks -> Gold எல்லாம் அந்த notebook-குள்ளயே இருக்கு)
+
+Setup:
+  1. pip install apache-airflow-providers-databricks
+  2. Airflow UI -> Admin -> Connections -> "databricks_default" உருவாக்குங்க
+     (Host = Databricks workspace URL, Password = Personal Access Token)
+  3. NOTEBOOK_PATH-ஐ உங்க workspace path-க்கு மாத்துங்க
+"""
 from datetime import datetime, timedelta
 
 from airflow import DAG
@@ -27,5 +39,7 @@ with DAG(
         json={
             "run_name": "taxi_pipeline_{{ ds }}",
             "notebook_task": {"notebook_path": NOTEBOOK_PATH},
+            # Serverless இல்லன்னா இங்க cluster config சேர்க்கணும்:
+            # "existing_cluster_id": "<cluster-id>",
         },
     )
